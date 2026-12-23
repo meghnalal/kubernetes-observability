@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://github.com/meghnalal/kubernetes-observability.git
     targetRevision: main
-    path: workload/broken
+    path: workloads/broken
   destination:
     server: https://kubernetes.default.svc
     namespace: demo
