@@ -1,3 +1,4 @@
+# Contains the root application that you initially apply manually.
 
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -12,7 +13,7 @@ spec:
   source:
     repoURL: https://github.com/meghnalal/kubernetes-observability.git
     targetRevision: main
-    path: argocd/application
+    path: argocd/applications
 
   destination:
     server: https://kubernetes.default.svc
