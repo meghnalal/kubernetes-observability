@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: monitoring
+  name: broken pods
   namespace: argocd
 spec:
   project: default
@@ -9,7 +9,7 @@ spec:
     repoURL: https://github.com/meghnalal/kubernetes-observability.git
     targetRevision: main
     path: workloads/broken
-    
+
   destination:
     server: https://kubernetes.default.svc
     namespace: demo
