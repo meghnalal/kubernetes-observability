@@ -15,6 +15,10 @@ spec:
       releaseName: monitoring
       values: |
         grafana:
+          initChownData:
+            enabled: false
+          deploymentStrategy:
+            type: Recreate
           persistence:
             enabled: true
             storageClassName: standard
