@@ -13,6 +13,25 @@ spec:
     targetRevision: "82.2.1"
     helm:
       releaseName: monitoring
+      values: |
+        grafana:
+          persistence:
+            enabled: true
+            storageClassName: standard
+            accessModes: [ReadWriteOnce]
+            size: 5Gi
+
+        prometheus:
+          prometheusSpec:
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: standard
+                  accessModes:
+                    - ReadWriteOnce
+                  resources:
+                    requests:
+                      storage: 10Gi
 
   destination:
     server: https://kubernetes.default.svc
@@ -24,5 +43,4 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
-      # to avoid argocd annotation error 
       - ServerSideApply=true
