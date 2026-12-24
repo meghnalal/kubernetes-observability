@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: why-failing-dashboard
+  namespace: kubernetes-monitoring
+  labels:
+    grafana_dashboard: "1"          # tells Grafana to load it
+data:
+  why-failing.json: |               # your exported dashboard
+    {
+      "title": "Why is my pod failing?",
+      "uid": "...",
+      "panels": [ ... your panels and queries ... ]
+    }
