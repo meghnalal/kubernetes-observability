@@ -1,4 +1,3 @@
-
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
@@ -13,6 +12,33 @@ spec:
     targetRevision: "82.2.1"
     helm:
       releaseName: monitoring
+      values: |
+        grafana:
+          # keeps dashboards, users and settings
+          persistence:
+            enabled: true
+            storageClassName: standard
+            accessModes: [ReadWriteOnce]
+            size: 5Gi
+          # avoids the "chown: Permission denied" crash
+          initChownData:
+            enabled: false
+          # stops two Grafana pods sharing the volume
+          deploymentStrategy:
+            type: Recreate
+
+        # keeps metrics history
+        prometheus:
+          prometheusSpec:
+            storageSpec:
+              volumeClaimTemplate:
+                spec:
+                  storageClassName: standard
+                  accessModes: [ReadWriteOnce]
+                  resources:
+                    requests:
+                      storage: 10Gi
+
   destination:
     server: https://kubernetes.default.svc
     namespace: kubernetes-monitoring
@@ -24,4 +50,3 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - ServerSideApply=true
-
